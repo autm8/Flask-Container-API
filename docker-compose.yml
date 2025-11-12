@@ -1,0 +1,25 @@
+version: '3'
+
+services:
+  app:
+    restart: always
+    build: .
+    user: "60552:463"
+    volumes:
+      - ./app_data:/app/app_data:Z
+    expose:
+      - 5000
+    networks:
+      - web
+      - default
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=web"
+      - "traefik.http.routers.conmon.rule=Host(`conmon.its.albany.edu`)"
+      - "traefik.http.routers.conmon.entrypoints=websecure"
+      - "traefik.http.routers.conmon.tls=true"
+volumes:
+  app_data:
+networks:
+  web:
+    external: true

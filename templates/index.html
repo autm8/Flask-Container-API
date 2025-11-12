@@ -1,0 +1,25 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Welcome</title>
+</head>
+
+<body>
+    <h1>Hello</h1>
+
+    
+    <ol>
+        {% for entry in range(5) %}
+        <li>
+            <a href="report/{{ data[entry]['created_at'] }}">
+                {{ data[entry]['created_at'] }}
+            </a>
+        </li>
+        {% endfor %}
+    </ol>
+
+</body>
+
+</html>
